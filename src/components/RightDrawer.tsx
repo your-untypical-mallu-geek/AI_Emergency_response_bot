@@ -141,9 +141,11 @@ export const RightDrawer: React.FC<RightDrawerProps> = ({
                     <div className="flex items-center justify-between text-[11px]">
                       <span className="flex items-center gap-1 opacity-85">
                         {v.cargo.coldChainRequired && <Snowflake className="w-3 h-3 text-cyan-400" />}
-                        {v.cargo.category.replace('_', ' ')}
+                        Medicine freshness: {viabilityPct}%
                       </span>
-                      <span className="font-mono text-[10px] opacity-80">{viabilityPct}%</span>
+                      <span className="font-mono text-[10px] opacity-80">
+                        {Math.floor(v.cargo.viabilitySeconds / 60)}m left
+                      </span>
                     </div>
                     <div className="w-full h-1 bg-slate-500/20 rounded-full overflow-hidden">
                       <div

@@ -16,11 +16,31 @@ interface SwarmMatrixProps {
   highContrast: boolean;
 }
 
-const AGENT_META: Array<{ id: AgentId; role: string; icon: React.ReactNode }> = [
-  { id: 'METEO-1', role: 'Weather Sentinel', icon: <CloudLightning className="w-4 h-4" /> },
-  { id: 'STOCK-2', role: 'Cold-Chain Broker', icon: <Activity className="w-4 h-4" /> },
-  { id: 'ROUTE-3', role: 'Hazard Pathfinder', icon: <Navigation className="w-4 h-4" /> },
-  { id: 'DISPATCH-4', role: 'Fleet Orchestrator', icon: <Cpu className="w-4 h-4" /> },
+const AGENT_META: Array<{ id: AgentId; name: string; role: string; icon: React.ReactNode }> = [
+  {
+    id: 'METEO-1',
+    name: 'Weather Watcher',
+    role: 'Spots floods & storms',
+    icon: <CloudLightning className="w-4 h-4" />,
+  },
+  {
+    id: 'STOCK-2',
+    name: 'Supply Manager',
+    role: 'Finds water & medicine',
+    icon: <Activity className="w-4 h-4" />,
+  },
+  {
+    id: 'ROUTE-3',
+    name: 'Safe GPS',
+    role: 'Draws routes around danger',
+    icon: <Navigation className="w-4 h-4" />,
+  },
+  {
+    id: 'DISPATCH-4',
+    name: 'Fleet Boss',
+    role: 'Sends trucks & drones',
+    icon: <Cpu className="w-4 h-4" />,
+  },
 ];
 
 export const SwarmMatrix: React.FC<SwarmMatrixProps> = ({
@@ -92,7 +112,7 @@ export const SwarmMatrix: React.FC<SwarmMatrixProps> = ({
               <div className="flex items-center gap-2.5">
                 <span className="text-cyan-500">{agent.icon}</span>
                 <div>
-                  <div className="font-mono text-xs font-semibold">{agent.id}</div>
+                  <div className="text-xs font-semibold">{agent.name}</div>
                   <div className="text-[11px] opacity-70">{agent.role}</div>
                 </div>
               </div>
@@ -110,7 +130,7 @@ export const SwarmMatrix: React.FC<SwarmMatrixProps> = ({
       >
         <div className="flex items-center gap-1.5 font-display text-[11px] font-bold uppercase tracking-wider text-emerald-500">
           <TrendingUp className="w-3.5 h-3.5" />
-          <h3 id="roi-ledger-heading">Swarm vs. Manual ROI</h3>
+          <h3 id="roi-ledger-heading">AI vs. Manual</h3>
         </div>
         <div className="flex justify-between">
           <span className="opacity-75">Time Saved</span>

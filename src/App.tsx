@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import {
   Download,
+  HelpCircle,
   KeyRound,
   Radio,
   Send,
@@ -43,6 +44,7 @@ import { SwarmMatrix } from './components/SwarmMatrix';
 import { RightDrawer } from './components/RightDrawer';
 import { SwarmBrainConsole } from './components/SwarmBrainConsole';
 import { FieldMeshModal } from './components/FieldMeshModal';
+import { HelpModal } from './components/HelpModal';
 
 export function App(): React.ReactElement {
   const [hazards, setHazards] = useState<HazardZone[]>(INITIAL_HAZARDS);
@@ -70,6 +72,7 @@ export function App(): React.ReactElement {
   const [priorityCategory, setPriorityCategory] = useState<SupplyCategory | undefined>(undefined);
   const [highContrast, setHighContrast] = useState(false);
   const [fieldMeshOpen, setFieldMeshOpen] = useState(false);
+  const [helpOpen, setHelpOpen] = useState(false);
   const [apiKeyOpen, setApiKeyOpen] = useState(false);
   const [apiKeyInput, setApiKeyInput] = useState('');
   const [apiKeyStatus, setApiKeyStatus] = useState<string | null>(null);
@@ -80,6 +83,7 @@ export function App(): React.ReactElement {
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         setFieldMeshOpen(false);
+        setHelpOpen(false);
         setApiKeyOpen(false);
       }
     };
@@ -399,22 +403,34 @@ export function App(): React.ReactElement {
           <div className="flex items-center gap-1.5 shrink-0">
             <button
               type="button"
+              onClick={() => setHelpOpen(true)}
+              aria-label="Open Help Guide"
+              title="New here? Click Help"
+              className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-semibold bg-amber-500/15 hover:bg-amber-500/25 text-amber-500 transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-amber-400"
+            >
+              <HelpCircle className="w-3.5 h-3.5" />
+              <span>Help</span>
+            </button>
+
+            <button
+              type="button"
               onClick={() => setFieldMeshOpen(true)}
-              aria-label="Toggle Field Mesh Mode"
+              aria-label="Toggle Offline Radio Mode"
+              title="Simulates texting orders when cell towers are down"
               className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium bg-cyan-500/15 hover:bg-cyan-500/25 text-cyan-500 transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-cyan-400"
             >
               <Radio className="w-3.5 h-3.5" />
-              <span className="hidden md:inline">Field Mesh</span>
+              <span className="hidden md:inline">Offline Radio Mode</span>
             </button>
 
             <button
               type="button"
               onClick={handleExportSitRep}
-              aria-label="Export Executive SitRep"
+              aria-label="Save Report"
               className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-500 transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-emerald-400"
             >
               <Download className="w-3.5 h-3.5" />
-              <span className="hidden md:inline">SitRep</span>
+              <span className="hidden md:inline">Save Report</span>
             </button>
 
             <button
@@ -516,6 +532,8 @@ export function App(): React.ReactElement {
         onClose={() => setFieldMeshOpen(false)}
         vehicles={vehicles}
       />
+
+      <HelpModal open={helpOpen} onClose={() => setHelpOpen(false)} />
     </div>
   );
 }

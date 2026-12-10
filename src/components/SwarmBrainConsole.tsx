@@ -31,15 +31,16 @@ export const SwarmBrainConsole: React.FC<SwarmBrainConsoleProps> = ({
       {/* Expandable Swarm Brain Popover Drawer */}
       {expanded && (
         <section
-          aria-label="Swarm Brain A2A Console"
+          aria-label="Live AI Team Chat"
           className={`w-[min(92vw,720px)] p-3.5 transition-all duration-200 ${glassClass}`}
         >
           <div className="flex items-center justify-between pb-2 mb-2 border-b border-slate-500/20">
             <div className="flex items-center gap-2">
               <Terminal className="w-4 h-4 text-cyan-500" />
               <h2 className="font-display text-xs font-bold uppercase tracking-wider">
-                Swarm Brain A2A Log ({messages.length})
+                Live AI Team Chat
               </h2>
+              <span className="text-[11px] opacity-70">Watch the 4 AIs coordinate</span>
             </div>
             <button
               type="button"
@@ -77,7 +78,7 @@ export const SwarmBrainConsole: React.FC<SwarmBrainConsoleProps> = ({
       {/* Compact macOS Dock Bar */}
       <div
         role="toolbar"
-        aria-label="Chaos Injector and Swarm Brain Dock"
+        aria-label="Test an Emergency and Live AI Team Chat"
         className={`relative flex items-center gap-2 px-3 py-2 max-w-[95vw] transition-all duration-200 ${glassClass}`}
       >
         <div className="macos-noise pointer-events-none absolute inset-0 opacity-[0.03] rounded-[20px]" />
@@ -127,7 +128,7 @@ export const SwarmBrainConsole: React.FC<SwarmBrainConsoleProps> = ({
           type="button"
           onClick={() => setExpanded((prev) => !prev)}
           aria-expanded={expanded}
-          aria-label="Toggle Swarm Brain A2A Console"
+          aria-label="Toggle Live AI Team Chat"
           className="relative flex items-center gap-2 px-2 py-1 rounded-full hover:bg-slate-500/15 transition-all duration-200 max-w-[280px] sm:max-w-[360px] focus:outline-none focus:ring-2 focus:ring-cyan-400"
         >
           <Terminal className="w-3.5 h-3.5 text-cyan-500 shrink-0" />

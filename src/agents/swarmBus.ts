@@ -34,21 +34,21 @@ export function generateDisruptionCascade(eventType: ChaosEventType, detail: str
           'METEO-1',
           'ALL',
           'WEATHER_ALERT',
-          `FLASH FLOOD DETECTED: ${detail}. Expanding exclusion polygon.`,
+          `Flood spotted (${detail}) -> Marking danger zone on the map.`,
           'critical'
         ),
         createA2AMessage(
           'ROUTE-3',
           'DISPATCH-4',
           'ROUTE_COMPUTED',
-          'Recalculating A* safe corridors around flood polygon for all active ground units.',
+          'Rerouting active trucks onto safe dry roads (+6 mins).',
           'high'
         ),
         createA2AMessage(
           'DISPATCH-4',
           'STOCK-2',
           'NEGOTIATION',
-          'Rerouting ground fleet; requesting aerial drone priority for cold-chain insulin.',
+          'Sending medical drones over the flood for cold-chain insulin.',
           'high'
         ),
       ];
@@ -58,21 +58,21 @@ export function generateDisruptionCascade(eventType: ChaosEventType, detail: str
           'ROUTE-3',
           'ALL',
           'WEATHER_ALERT',
-          `INFRASTRUCTURE FAILURE: ${detail}. Corridor severed.`,
+          `Bridge out (${detail}) -> Road closed to all trucks.`,
           'critical'
         ),
         createA2AMessage(
           'DISPATCH-4',
           'ROUTE-3',
           'NEGOTIATION',
-          'Confirming alternate river crossing or amphibious/drone handoff.',
+          'Switching to alternate river crossing & drone airlift.',
           'high'
         ),
         createA2AMessage(
           'ROUTE-3',
           'DISPATCH-4',
           'ROUTE_COMPUTED',
-          'Safe detour locked. Zero hazard exposure.',
+          'Safe detour locked. Zero danger exposure.',
           'normal'
         ),
       ];
@@ -82,14 +82,14 @@ export function generateDisruptionCascade(eventType: ChaosEventType, detail: str
           'STOCK-2',
           'DISPATCH-4',
           'INVENTORY_LOCK',
-          `SUPPLIER OFFLINE/STOCKOUT: ${detail}. Re-indexing regional depots.`,
+          `Warehouse empty (${detail}) -> Checking backup depots.`,
           'critical'
         ),
         createA2AMessage(
           'STOCK-2',
           'ROUTE-3',
           'NEGOTIATION',
-          'Locking secondary depot inventory; requesting updated pickup waypoints.',
+          'Reserved supplies at backup depot; updating driver pickup.',
           'high'
         ),
       ];
@@ -99,14 +99,14 @@ export function generateDisruptionCascade(eventType: ChaosEventType, detail: str
           'DISPATCH-4',
           'STOCK-2',
           'NEGOTIATION',
-          `MEDICAL SURGE: ${detail}. Escalating insulin_plasma & trauma_kits priority.`,
+          `Medical surge (${detail}) -> Prioritizing insulin & trauma kits.`,
           'critical'
         ),
         createA2AMessage(
           'STOCK-2',
           'DISPATCH-4',
           'INVENTORY_LOCK',
-          'Cold-chain stock reserved. Assigning fastest available unit.',
+          'Cold-chain medicine packed. Dispatching fastest drone now.',
           'high'
         ),
       ];

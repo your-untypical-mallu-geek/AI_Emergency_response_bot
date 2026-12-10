@@ -36,11 +36,16 @@ describe('App Integration', () => {
     // Inject Flash Flood
     const floodBtn = screen.getByRole('button', { name: /Trigger Flash Flood/i });
     fireEvent.click(floodBtn);
-    expect(screen.getByText(/FLASH FLOOD DETECTED/i)).toBeInTheDocument();
+    expect(screen.getByText(/Flood spotted/i)).toBeInTheDocument();
 
-    // Toggle Field Mesh Mode
-    const meshBtn = screen.getByRole('button', { name: /Toggle Field Mesh Mode/i });
+    // Toggle Offline Radio Mode
+    const meshBtn = screen.getByRole('button', { name: /Toggle Offline Radio Mode/i });
     fireEvent.click(meshBtn);
     expect(screen.getByText(/Field Mesh Mode \(LoRaWAN \/ SMS Blackout Relay\)/i)).toBeInTheDocument();
+
+    // Open Help Guide
+    const helpBtn = screen.getByRole('button', { name: /Open Help Guide/i });
+    fireEvent.click(helpBtn);
+    expect(screen.getByText(/AEGIS-SWARM Quick Guide/i)).toBeInTheDocument();
   });
 });
