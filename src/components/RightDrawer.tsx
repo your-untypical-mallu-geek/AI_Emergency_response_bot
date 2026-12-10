@@ -29,10 +29,8 @@ export const RightDrawer: React.FC<RightDrawerProps> = ({
   const [activeTab, setActiveTab] = useState<TabKey>('fleet');
   const [collapsed, setCollapsed] = useState(false);
 
-  const glassClass = highContrast ? 'macos-glass text-slate-800' : 'macos-glass-dark text-slate-100';
-  const cardClass = highContrast
-    ? 'bg-slate-100/75 border-slate-200/80'
-    : 'bg-slate-950/45 border-white/10';
+  const glassClass = highContrast ? 'macos-glass text-slate-900' : 'macos-glass-dark text-slate-50';
+  const cardClass = highContrast ? 'macos-card' : 'macos-card-dark';
   const segmentBg = highContrast ? 'bg-slate-200/75' : 'bg-slate-950/60';
   const segmentActive = highContrast
     ? 'bg-white text-slate-900 shadow-sm'

@@ -50,10 +50,8 @@ export const SwarmMatrix: React.FC<SwarmMatrixProps> = ({
 }) => {
   const [collapsed, setCollapsed] = useState(false);
 
-  const glassClass = highContrast ? 'macos-glass text-slate-800' : 'macos-glass-dark text-slate-100';
-  const cardClass = highContrast
-    ? 'bg-slate-100/75 border-slate-200/80'
-    : 'bg-slate-950/45 border-white/10';
+  const glassClass = highContrast ? 'macos-glass text-slate-900' : 'macos-glass-dark text-slate-50';
+  const cardClass = highContrast ? 'macos-card' : 'macos-card-dark';
 
   if (collapsed) {
     return (
@@ -71,7 +69,7 @@ export const SwarmMatrix: React.FC<SwarmMatrixProps> = ({
   return (
     <aside
       aria-label="Agent Swarm Matrix"
-      className={`relative w-64 flex flex-col gap-2.5 p-3 overflow-y-auto max-h-full transition-all duration-200 ${glassClass}`}
+      className={`relative w-64 flex flex-col gap-2 p-3 transition-all duration-200 ${glassClass}`}
     >
       <div className="macos-noise pointer-events-none absolute inset-0 opacity-[0.03] rounded-[20px]" />
 
@@ -92,7 +90,7 @@ export const SwarmMatrix: React.FC<SwarmMatrixProps> = ({
         </button>
       </div>
 
-      <div className="relative grid grid-cols-1 gap-2">
+      <div className="relative grid grid-cols-1 gap-1.5">
         {AGENT_META.map((agent) => {
           const state = agentStates[agent.id];
           const pillClass =
@@ -107,7 +105,7 @@ export const SwarmMatrix: React.FC<SwarmMatrixProps> = ({
           return (
             <div
               key={agent.id}
-              className={`flex items-center justify-between px-3 py-2 rounded-2xl border transition-all duration-200 ${cardClass}`}
+              className={`flex items-center justify-between px-2.5 py-1.5 rounded-2xl transition-all duration-200 ${cardClass}`}
             >
               <div className="flex items-center gap-2.5">
                 <span className="text-cyan-500">{agent.icon}</span>
