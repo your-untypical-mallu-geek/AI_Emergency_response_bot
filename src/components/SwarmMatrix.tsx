@@ -50,9 +50,9 @@ export const SwarmMatrix: React.FC<SwarmMatrixProps> = ({
 }) => {
   const [collapsed, setCollapsed] = useState(false);
 
-  const glassClass = highContrast ? 'macos-glass text-slate-900' : 'macos-glass-dark text-slate-100';
+  const glassClass = highContrast ? 'macos-glass text-slate-800' : 'macos-glass-dark text-slate-100';
   const cardClass = highContrast
-    ? 'bg-white/60 border-slate-200/80'
+    ? 'bg-slate-100/75 border-slate-200/80'
     : 'bg-slate-950/45 border-white/10';
 
   if (collapsed) {
@@ -71,7 +71,7 @@ export const SwarmMatrix: React.FC<SwarmMatrixProps> = ({
   return (
     <aside
       aria-label="Agent Swarm Matrix"
-      className={`relative w-64 flex flex-col gap-3 p-3.5 overflow-y-auto max-h-full transition-all duration-200 ${glassClass}`}
+      className={`relative w-64 flex flex-col gap-2.5 p-3 overflow-y-auto max-h-full transition-all duration-200 ${glassClass}`}
     >
       <div className="macos-noise pointer-events-none absolute inset-0 opacity-[0.03] rounded-[20px]" />
 

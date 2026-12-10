@@ -70,7 +70,7 @@ export function App(): React.ReactElement {
   const [commandText, setCommandText] = useState('');
   const [commandError, setCommandError] = useState<string | null>(null);
   const [priorityCategory, setPriorityCategory] = useState<SupplyCategory | undefined>(undefined);
-  const [highContrast, setHighContrast] = useState(false);
+  const [highContrast, setHighContrast] = useState(true);
   const [fieldMeshOpen, setFieldMeshOpen] = useState(false);
   const [helpOpen, setHelpOpen] = useState(false);
   const [apiKeyOpen, setApiKeyOpen] = useState(false);
@@ -494,7 +494,7 @@ export function App(): React.ReactElement {
       </header>
 
       {/* Left HUD: Collapsible Agent Swarm Matrix */}
-      <div className="absolute top-20 left-3 bottom-24 max-h-[calc(100vh-11rem)] z-[500] pointer-events-none flex">
+      <div className="absolute top-20 left-3 max-h-[calc(100vh-170px)] z-[500] pointer-events-none flex">
         <div className="pointer-events-auto">
           <SwarmMatrix
             agentStates={agentStates}
@@ -505,7 +505,7 @@ export function App(): React.ReactElement {
       </div>
 
       {/* Right HUD: Collapsible Tabbed Fleet / Depots / Hazards */}
-      <div className="absolute top-20 right-3 bottom-24 max-h-[calc(100vh-11rem)] z-[500] pointer-events-none flex">
+      <div className="absolute top-20 right-3 max-h-[calc(100vh-170px)] z-[500] pointer-events-none flex">
         <div className="pointer-events-auto">
           <RightDrawer
             vehicles={vehicles}
