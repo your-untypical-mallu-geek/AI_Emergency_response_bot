@@ -469,7 +469,7 @@ export function App(): React.ReactElement {
         />
 
         {/* Left HUD: Agent Swarm Matrix + Chaos Injector */}
-        <div className="absolute top-3 left-3 bottom-48 z-[500] pointer-events-auto flex">
+        <div className="absolute top-3 left-3 bottom-52 max-h-[calc(100vh-14.5rem)] z-[500] pointer-events-auto flex">
           <SwarmMatrix
             agentStates={agentStates}
             metrics={metrics}
@@ -479,7 +479,7 @@ export function App(): React.ReactElement {
         </div>
 
         {/* Right HUD: Tabbed Fleet / Suppliers / Hazards */}
-        <div className="absolute top-3 right-3 bottom-48 z-[500] pointer-events-auto flex">
+        <div className="absolute top-3 right-3 bottom-52 max-h-[calc(100vh-14.5rem)] z-[500] pointer-events-auto flex">
           <RightDrawer
             vehicles={vehicles}
             suppliers={suppliers}

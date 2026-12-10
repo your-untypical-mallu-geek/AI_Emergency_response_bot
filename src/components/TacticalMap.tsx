@@ -12,15 +12,13 @@ interface TacticalMapProps {
   highContrast: boolean;
 }
 
-const DARK_TILES = 'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png';
-const DAYLIGHT_TILES = 'https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png';
+const OSM_TILES = 'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
 
 export const TacticalMap: React.FC<TacticalMapProps> = ({
   hazards,
   suppliers,
   shelters,
   vehicles,
-  highContrast,
 }) => {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const mapRef = useRef<L.Map | null>(null);
@@ -39,7 +37,7 @@ export const TacticalMap: React.FC<TacticalMapProps> = ({
 
     L.control.zoom({ position: 'bottomright' }).addTo(map);
 
-    const tileLayer = L.tileLayer(highContrast ? DAYLIGHT_TILES : DARK_TILES, {
+    const tileLayer = L.tileLayer(OSM_TILES, {
       maxZoom: 19,
     }).addTo(map);
 
@@ -57,11 +55,7 @@ export const TacticalMap: React.FC<TacticalMapProps> = ({
     };
   }, []);
 
-  // Switch tile layer when High-Contrast Daylight Mode toggles
-  useEffect(() => {
-    if (!tileLayerRef.current) return;
-    tileLayerRef.current.setUrl(highContrast ? DAYLIGHT_TILES : DARK_TILES);
-  }, [highContrast]);
+  // Tile URL is constant (OSM); dark/daylight styling is handled via CSS .aegis-high-contrast
 
   // Render tactical overlays (hazards, suppliers, shelters, routes, vehicles)
   useEffect(() => {
