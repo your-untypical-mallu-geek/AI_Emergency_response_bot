@@ -122,17 +122,20 @@ export const RightDrawer: React.FC<RightDrawerProps> = ({
                   <span
                     className={`px-2 py-0.5 text-[10px] font-mono uppercase rounded-full ${
                       v.status === 'en_route'
-                        ? 'bg-cyan-500/15 text-cyan-500'
+                        ? 'bg-cyan-100/90 text-cyan-900 font-semibold'
                         : v.status === 'rerouting'
-                          ? 'bg-amber-500/15 text-amber-500'
+                          ? 'bg-amber-100/90 text-amber-900 font-semibold'
                           : v.status === 'delivered'
-                            ? 'bg-emerald-500/15 text-emerald-500'
-                            : 'bg-slate-500/15 text-slate-400'
+                            ? 'bg-emerald-100/90 text-emerald-900 font-semibold'
+                            : 'bg-slate-200/90 text-slate-700 font-semibold'
                     }`}
                   >
-                    {v.status.replace('_', ' ')}
+                    {v.status === 'idle' ? 'STANDBY RESERVE' : v.status.replace('_', ' ')}
                   </span>
                 </div>
+                {v.status === 'idle' && (
+                  <div className="text-[10px] opacity-75">Ready for Surge</div>
+                )}
 
                 {v.cargo && (
                   <div className="space-y-1">

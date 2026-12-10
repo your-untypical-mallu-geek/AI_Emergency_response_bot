@@ -95,12 +95,12 @@ export const SwarmMatrix: React.FC<SwarmMatrixProps> = ({
           const state = agentStates[agent.id];
           const pillClass =
             state === 'alert'
-              ? 'text-rose-500 bg-rose-500/15'
+              ? 'text-rose-900 bg-rose-100/90 font-semibold'
               : state === 'negotiating'
-                ? 'text-amber-500 bg-amber-500/15'
+                ? 'text-amber-900 bg-amber-100/90 font-semibold'
                 : state === 'executing'
-                  ? 'text-cyan-500 bg-cyan-500/15'
-                  : 'text-emerald-500 bg-emerald-500/15';
+                  ? 'text-cyan-800 bg-cyan-100/90 font-semibold'
+                  : 'text-emerald-800 bg-emerald-100/90 font-semibold';
 
           return (
             <div
@@ -132,9 +132,13 @@ export const SwarmMatrix: React.FC<SwarmMatrixProps> = ({
         </div>
         <div className="flex justify-between">
           <span className="opacity-75">Time Saved</span>
-          <span className="font-mono font-bold text-emerald-500">
-            +{metrics.responseTimeSavedMinutes.toFixed(1)}m
+          <span className="font-mono font-bold text-emerald-700">
+            +{metrics.responseTimeSavedMinutes.toFixed(1)} mins
           </span>
+        </div>
+        <div className="text-[10px] opacity-70">
+          Manual direct: {metrics.manualAvgEtaMinutes.toFixed(1)}m (flooded) vs. AI safe:{' '}
+          {metrics.swarmAvgEtaMinutes.toFixed(1)}m
         </div>
         <div className="flex justify-between">
           <span className="opacity-75">Spoilage Prevented</span>

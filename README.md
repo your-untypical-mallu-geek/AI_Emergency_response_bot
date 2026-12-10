@@ -25,6 +25,16 @@ flowchart LR
 - **Counterfactual ROI Ledger:** Real-time comparison of AI Swarm vs. Manual Dispatch.
 - **Google Services:** Gemini 2.5 Flash natural-language command parsing & SitRep export (with automatic deterministic fallback) + Google Maps Waypoint Deep-Links.
 
+## What's Real vs. Simulated
+- **Real:**
+  - **Weighted A* Hazard Pathfinder (`src/engine/pathfinder.ts`):** Mathematically computes detour waypoints around active flood/collapse polygons.
+  - **Cold-Chain & Supplier Allocator (`src/engine/allocator.ts`):** Scores regional depots and prioritizes fast drones/ambulances for temperature-sensitive insulin/plasma.
+  - **Zod Input & API Validation (`src/types/swarm.ts`):** Validates all command inputs, chaos payloads, and Gemini JSON responses.
+  - **Google Services (`src/services/geminiService.ts`, `src/engine/geo.ts`):** Optional `gemini-2.5-flash` natural-language command parsing & SitRep export (with automatic deterministic fallback) + Google Maps waypoint deep-links.
+  - **Vitest Unit & Integration Suite (`src/tests/`):** 5 test files verifying pathfinding, allocation, A2A cascades, Zod security, and UI integration.
+- **Simulated:**
+  - **Disaster Telemetry & Fleet Movement:** Shelter demands, regional depot inventories, vehicle GPS ticks, and Chaos Monkey disaster injections run in-browser for deterministic, zero-backend live demos.
+
 ## Quick Start
 ```bash
 npm install

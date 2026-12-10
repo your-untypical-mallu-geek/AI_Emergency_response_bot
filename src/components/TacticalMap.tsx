@@ -1,6 +1,7 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
+import { Layers } from 'lucide-react';
 import type { HazardZone, LatLng, Shelter, Supplier, Vehicle } from '../types/swarm';
 import { MAP_CENTER } from '../engine/initialState';
 
@@ -41,6 +42,7 @@ export const TacticalMap: React.FC<TacticalMapProps> = ({
   const mapRef = useRef<L.Map | null>(null);
   const overlayGroupRef = useRef<L.LayerGroup | null>(null);
   const fittedRef = useRef(false);
+  const [legendOpen, setLegendOpen] = useState(false);
 
   useEffect(() => {
     if (!containerRef.current || mapRef.current) return;
@@ -117,10 +119,21 @@ export const TacticalMap: React.FC<TacticalMapProps> = ({
 
     for (const v of vehicles) {
       if (v.route.length >= 2 && (v.status === 'en_route' || v.status === 'rerouting')) {
+        // Faint dashed red line showing the flooded/blocked direct path that AI rejected
+        if (v.route.length > 2) {
+          L.polyline([v.route[0], v.route[v.route.length - 1]], {
+            color: '#F43F5E',
+            weight: 2,
+            opacity: 0.45,
+            dashArray: '6 8',
+          }).addTo(group);
+        }
+
+        // Crisp Cobalt Blue polyline for the AI safe delivery route
         L.polyline(v.route, {
-          color: v.status === 'rerouting' ? '#F59E0B' : '#06B6D4',
-          weight: 3.5,
-          opacity: 0.9,
+          color: v.status === 'rerouting' ? '#F59E0B' : '#2563EB',
+          weight: 4,
+          opacity: 0.92,
           dashArray: v.status === 'rerouting' ? '8 6' : undefined,
         }).addTo(group);
       }
@@ -143,11 +156,51 @@ export const TacticalMap: React.FC<TacticalMapProps> = ({
   }, [hazards, suppliers, shelters, vehicles]);
 
   return (
-    <div
-      ref={containerRef}
-      className="w-full h-full"
-      role="region"
-      aria-label="Tactical Emergency Response Map"
-    />
+    <div className="relative w-full h-full">
+      <div
+        ref={containerRef}
+        className="w-full h-full"
+        role="region"
+        aria-label="Tactical Emergency Response Map"
+      />
+
+      {/* Compact Collapsible Map Legend Pill */}
+      <div className="absolute bottom-4 left-3 z-[450] flex flex-col items-start gap-1.5">
+        {legendOpen && (
+          <div className="macos-glass p-2.5 text-[11px] text-slate-900 space-y-1 shadow-lg">
+            <div className="flex items-center gap-2">
+              <span className="w-2.5 h-2.5 rounded-full bg-emerald-500" />
+              <span>Green Pin = Depot</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <span className="w-2.5 h-2.5 rounded-full bg-rose-500" />
+              <span>Red/Orange Pin = Shelter</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <span className="w-2.5 h-2.5 rounded bg-rose-500/40 border border-rose-500" />
+              <span>Red Polygon = Active Flood</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <span className="w-4 h-1 bg-[#2563EB] rounded" />
+              <span>Blue Line = AI Safe Route</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <span className="w-4 h-0.5 border-t-2 border-dashed border-rose-500" />
+              <span>Dashed Red = Blocked Route</span>
+            </div>
+          </div>
+        )}
+        <button
+          type="button"
+          onClick={() => setLegendOpen((prev) => !prev)}
+          aria-expanded={legendOpen}
+          aria-label="Toggle Map Legend"
+          className="macos-glass px-3 py-1.5 rounded-full text-[11px] font-semibold text-slate-900 inline-flex items-center gap-1.5 hover:scale-105 transition focus:outline-none focus:ring-2 focus:ring-cyan-500"
+        >
+          <Layers className="w-3.5 h-3.5 text-cyan-600" />
+          <span>Map Legend</span>
+        </button>
+      </div>
+    </div>
   );
 };

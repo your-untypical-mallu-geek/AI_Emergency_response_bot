@@ -332,6 +332,10 @@ export function App(): React.ReactElement {
     setApiKeyOpen(false);
   };
 
+  const isMac =
+    typeof navigator !== 'undefined' && /Mac|iPhone|iPad|iPod/i.test(navigator.platform);
+  const shortcutLabel = isMac ? '⌘K' : 'Ctrl+K';
+
   return (
     <div
       className={`relative h-screen w-screen overflow-hidden ${
@@ -376,7 +380,7 @@ export function App(): React.ReactElement {
                 type="text"
                 value={commandText}
                 onChange={(e) => setCommandText(e.target.value)}
-                placeholder='⌘K Command swarm (e.g. "Prioritize insulin")'
+                placeholder={`${shortcutLabel} Command swarm (e.g. "Prioritize insulin")`}
                 aria-label="Natural-language swarm command"
                 className={`w-full px-3.5 py-1.5 text-xs rounded-full border focus:outline-none focus:ring-2 focus:ring-cyan-400 ${
                   highContrast

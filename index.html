@@ -3,7 +3,17 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>AEGIS-SWARM | Autonomous Emergency Response & Supply Chain Logistics</title>
+    <meta
+      name="description"
+      content="AEGIS-SWARM: Autonomous Emergency Response & Supply Chain Logistics Swarm powered by 4 specialized AI agents, A* hazard-avoidance routing, Google Gemini 2.5 Flash, and Google Maps waypoint handoff."
+    />
+    <meta property="og:title" content="AEGIS-SWARM | Autonomous Emergency Response & Supply Chain Logistics" />
+    <meta
+      property="og:description"
+      content="Real-time multi-agent emergency logistics platform with A* flood avoidance, cold-chain viability tracking, offline LoRaWAN/SMS Field Mesh Mode, and Google Gemini SitRep generation."
+    />
+    <meta property="og:type" content="website" />
+    <title>AEGIS-SWARM | Autonomous Emergency Response &amp; Supply Chain Logistics</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -13,6 +23,21 @@
   </head>
   <body class="bg-[#070B14] text-slate-100 antialiased selection:bg-cyan-500/30 selection:text-cyan-200">
     <div id="root"></div>
+    <noscript>
+      <main style="font-family: system-ui, sans-serif; max-width: 720px; margin: 2rem auto; padding: 1rem;">
+        <h1>AEGIS-SWARM — Autonomous Emergency Response &amp; Supply Chain Logistics</h1>
+        <p>
+          AEGIS-SWARM coordinates 4 specialized AI agents (<strong>Weather Watcher</strong>,
+          <strong>Supply Manager</strong>, <strong>Safe GPS</strong>, and <strong>Fleet Boss</strong>)
+          to route emergency supplies around active floods and collapsed bridges.
+        </p>
+        <p>
+          Integrates <strong>Google Gemini 2.5 Flash</strong> (with deterministic fallback) for
+          natural-language commands and Situation Reports, plus <strong>Google Maps</strong>
+          waypoint deep-links for safe driver navigation.
+        </p>
+      </main>
+    </noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
