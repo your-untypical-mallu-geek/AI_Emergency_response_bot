@@ -1,0 +1,246 @@
+import type {
+  A2AMessage,
+  HazardZone,
+  Shelter,
+  Supplier,
+  Vehicle,
+  WeatherTelemetry,
+} from '../types/swarm';
+import { createA2AMessage } from '../agents/swarmBus';
+
+export const MAP_CENTER: [number, number] = [29.7604, -95.3698];
+
+export const INITIAL_HAZARDS: HazardZone[] = [
+  {
+    id: 'haz-flood-1',
+    name: 'Bayou Sector 3 Flash Flood',
+    type: 'flash_flood',
+    severity: 'critical',
+    center: [29.752, -95.362],
+    radiusMeters: 950,
+    polygon: [
+      [29.76, -95.372],
+      [29.76, -95.352],
+      [29.744, -95.352],
+      [29.744, -95.372],
+    ],
+    active: true,
+    createdAt: Date.now() - 120000,
+  },
+  {
+    id: 'haz-storm-1',
+    name: 'East Corridor Storm Cell',
+    type: 'storm_cell',
+    severity: 'high',
+    center: [29.775, -95.332],
+    radiusMeters: 850,
+    polygon: [
+      [29.782, -95.34],
+      [29.782, -95.324],
+      [29.768, -95.324],
+      [29.768, -95.34],
+    ],
+    active: true,
+    createdAt: Date.now() - 90000,
+  },
+];
+
+export const INITIAL_SUPPLIERS: Supplier[] = [
+  {
+    id: 'sup-north',
+    name: 'Northgate Med & Cold-Chain Hub',
+    sector: 'Sector 1',
+    location: [29.798, -95.382],
+    online: true,
+    inventory: {
+      insulin_plasma: 120,
+      trauma_kits: 85,
+      potable_water: 400,
+      mre_rations: 500,
+    },
+  },
+  {
+    id: 'sup-west',
+    name: 'Westpark Regional Relief Depot',
+    sector: 'Sector 2',
+    location: [29.742, -95.425],
+    online: true,
+    inventory: {
+      insulin_plasma: 60,
+      trauma_kits: 110,
+      potable_water: 650,
+      mre_rations: 800,
+    },
+  },
+  {
+    id: 'sup-south',
+    name: 'Portside Logistics Terminal',
+    sector: 'Sector 5',
+    location: [29.715, -95.335],
+    online: true,
+    inventory: {
+      insulin_plasma: 40,
+      trauma_kits: 70,
+      potable_water: 900,
+      mre_rations: 1000,
+    },
+  },
+];
+
+export const INITIAL_SHELTERS: Shelter[] = [
+  {
+    id: 'sh-sec4',
+    name: 'Sector 4 Civic Medical Shelter',
+    sector: 'Sector 4',
+    location: [29.748, -95.322],
+    population: 420,
+    urgency: 92,
+    demands: { insulin_plasma: 45, trauma_kits: 30, potable_water: 150, mre_rations: 200 },
+    fulfilled: { insulin_plasma: 0, trauma_kits: 0, potable_water: 0, mre_rations: 0 },
+  },
+  {
+    id: 'sh-sec3',
+    name: 'Sector 3 High School Triage',
+    sector: 'Sector 3',
+    location: [29.769, -95.398],
+    population: 280,
+    urgency: 78,
+    demands: { insulin_plasma: 20, trauma_kits: 40, potable_water: 120, mre_rations: 160 },
+    fulfilled: { insulin_plasma: 0, trauma_kits: 0, potable_water: 0, mre_rations: 0 },
+  },
+  {
+    id: 'sh-sec6',
+    name: 'Sector 6 Eastside Community Hub',
+    sector: 'Sector 6',
+    location: [29.786, -95.312],
+    population: 350,
+    urgency: 84,
+    demands: { insulin_plasma: 30, trauma_kits: 25, potable_water: 200, mre_rations: 240 },
+    fulfilled: { insulin_plasma: 0, trauma_kits: 0, potable_water: 0, mre_rations: 0 },
+  },
+  {
+    id: 'sh-sec7',
+    name: 'Sector 7 Southshore Annex',
+    sector: 'Sector 7',
+    location: [29.718, -95.378],
+    population: 190,
+    urgency: 65,
+    demands: { insulin_plasma: 15, trauma_kits: 20, potable_water: 100, mre_rations: 150 },
+    fulfilled: { insulin_plasma: 0, trauma_kits: 0, potable_water: 0, mre_rations: 0 },
+  },
+];
+
+export const INITIAL_VEHICLES: Vehicle[] = [
+  {
+    id: 'veh-drone-1',
+    callsign: 'HAWK-01',
+    type: 'drone',
+    status: 'idle',
+    position: [29.794, -95.378],
+    speedKmh: 95,
+    capacityUnits: 45,
+    assignedShelterId: null,
+    assignedSupplierId: null,
+    cargo: null,
+    route: [],
+    routeIndex: 0,
+    etaSeconds: 0,
+    hazardExposureAvoided: 0,
+  },
+  {
+    id: 'veh-amb-1',
+    callsign: 'MEDIC-02',
+    type: 'ambulance',
+    status: 'idle',
+    position: [29.745, -95.418],
+    speedKmh: 68,
+    capacityUnits: 60,
+    assignedShelterId: null,
+    assignedSupplierId: null,
+    cargo: null,
+    route: [],
+    routeIndex: 0,
+    etaSeconds: 0,
+    hazardExposureAvoided: 0,
+  },
+  {
+    id: 'veh-truck-1',
+    callsign: 'TITAN-03',
+    type: 'cargo_truck',
+    status: 'idle',
+    position: [29.72, -95.34],
+    speedKmh: 52,
+    capacityUnits: 180,
+    assignedShelterId: null,
+    assignedSupplierId: null,
+    cargo: null,
+    route: [],
+    routeIndex: 0,
+    etaSeconds: 0,
+    hazardExposureAvoided: 0,
+  },
+  {
+    id: 'veh-amph-1',
+    callsign: 'GATOR-04',
+    type: 'amphibious',
+    status: 'idle',
+    position: [29.762, -95.388],
+    speedKmh: 45,
+    capacityUnits: 120,
+    assignedShelterId: null,
+    assignedSupplierId: null,
+    cargo: null,
+    route: [],
+    routeIndex: 0,
+    etaSeconds: 0,
+    hazardExposureAvoided: 0,
+  },
+  {
+    id: 'veh-drone-2',
+    callsign: 'HAWK-05',
+    type: 'drone',
+    status: 'idle',
+    position: [29.732, -95.392],
+    speedKmh: 92,
+    capacityUnits: 40,
+    assignedShelterId: null,
+    assignedSupplierId: null,
+    cargo: null,
+    route: [],
+    routeIndex: 0,
+    etaSeconds: 0,
+    hazardExposureAvoided: 0,
+  },
+];
+
+export const INITIAL_WEATHER: WeatherTelemetry = {
+  condition: 'FLASH_FLOOD_WARNING',
+  windKmh: 54,
+  rainfallMmHr: 42,
+  visibilityKm: 3.8,
+  updatedAt: Date.now(),
+};
+
+export const INITIAL_MESSAGES: A2AMessage[] = [
+  createA2AMessage(
+    'METEO-1',
+    'ALL',
+    'WEATHER_ALERT',
+    'Flash flood polygon active in Bayou Sector 3. Storm cell tracking East.',
+    'high'
+  ),
+  createA2AMessage(
+    'STOCK-2',
+    'DISPATCH-4',
+    'INVENTORY_LOCK',
+    '3 regional depots online. Cold-chain insulin viability monitored.',
+    'normal'
+  ),
+  createA2AMessage(
+    'ROUTE-3',
+    'DISPATCH-4',
+    'ROUTE_COMPUTED',
+    'A* tactical pathfinder ready. Hazard exclusion zones enforced.',
+    'normal'
+  ),
+];
