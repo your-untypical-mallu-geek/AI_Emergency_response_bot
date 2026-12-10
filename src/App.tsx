@@ -330,156 +330,167 @@ export function App(): React.ReactElement {
 
   return (
     <div
-      className={`h-screen w-screen overflow-hidden flex flex-col ${
-        highContrast ? 'aegis-high-contrast bg-slate-100 text-slate-950' : 'bg-[#070B14] text-slate-100'
+      className={`relative h-screen w-screen overflow-hidden ${
+        highContrast ? 'aegis-high-contrast bg-slate-100 text-slate-900' : 'bg-[#070B14] text-slate-100'
       }`}
     >
-      {/* Top Command Bar */}
-      <header className="z-[1000] flex items-center justify-between gap-3 px-4 py-2.5 border-b border-slate-800 bg-slate-950/90 backdrop-blur-md text-slate-100">
-        <div className="flex items-center gap-2.5 shrink-0">
-          <ShieldCheck className="w-6 h-6 text-cyan-400" />
-          <div>
-            <h1 className="font-display text-sm font-bold tracking-wider uppercase">
-              AEGIS-SWARM
-            </h1>
-            <p className="text-[10px] font-mono text-cyan-400">
-              AUTONOMOUS LOGISTICS &amp; RELIEF SWARM
-            </p>
-          </div>
-        </div>
-
-        {/* Natural-Language Command Bar */}
-        <form onSubmit={handleCommandSubmit} className="flex-1 max-w-xl flex items-center gap-2">
-          <div className="relative flex-1">
-            <input
-              type="text"
-              value={commandText}
-              onChange={(e) => setCommandText(e.target.value)}
-              placeholder='Command swarm (e.g., "Prioritize insulin to Sector 4")'
-              aria-label="Natural-language swarm command"
-              className="w-full px-3 py-1.5 text-xs rounded-lg bg-slate-900 border border-slate-700 text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-cyan-400"
-            />
-            {commandError && (
-              <span role="alert" className="absolute left-0 -bottom-4 text-[10px] text-rose-400">
-                {commandError}
-              </span>
-            )}
-          </div>
-          <button
-            type="submit"
-            aria-label="Execute swarm command"
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-cyan-500 hover:bg-cyan-400 text-slate-950 transition focus:outline-none focus:ring-2 focus:ring-cyan-300"
-          >
-            <Send className="w-3.5 h-3.5" />
-            <span>Dispatch</span>
-          </button>
-        </form>
-
-        {/* Tactical Controls */}
-        <div className="flex items-center gap-2 shrink-0">
-          <button
-            type="button"
-            onClick={() => setFieldMeshOpen(true)}
-            aria-label="Toggle Field Mesh Mode"
-            className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium bg-slate-900 hover:bg-slate-800 border border-cyan-500/40 text-cyan-300 focus:outline-none focus:ring-2 focus:ring-cyan-400"
-          >
-            <Radio className="w-3.5 h-3.5" />
-            <span className="hidden md:inline">Field Mesh</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={handleExportSitRep}
-            aria-label="Export Executive SitRep"
-            className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium bg-slate-900 hover:bg-slate-800 border border-emerald-500/40 text-emerald-300 focus:outline-none focus:ring-2 focus:ring-emerald-400"
-          >
-            <Download className="w-3.5 h-3.5" />
-            <span className="hidden md:inline">SitRep</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => setHighContrast((prev) => !prev)}
-            aria-label="Toggle High-Contrast Daylight Mode"
-            className="p-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-200 focus:outline-none focus:ring-2 focus:ring-cyan-400"
-          >
-            {highContrast ? <Moon className="w-4 h-4" /> : <Sun className="w-4 h-4" />}
-          </button>
-
-          <div className="relative">
-            <button
-              type="button"
-              onClick={() => setApiKeyOpen((prev) => !prev)}
-              aria-label="Configure optional Gemini API key"
-              className={`p-1.5 rounded-lg border focus:outline-none focus:ring-2 focus:ring-cyan-400 ${
-                hasApiKey
-                  ? 'bg-emerald-500/15 border-emerald-500/40 text-emerald-300'
-                  : 'bg-slate-900 border-slate-700 text-slate-300'
-              }`}
-            >
-              <KeyRound className="w-4 h-4" />
-            </button>
-
-            {apiKeyOpen && (
-              <form
-                onSubmit={handleSaveApiKey}
-                className="absolute right-0 mt-2 w-72 p-3 rounded-xl bg-slate-900 border border-slate-700 shadow-2xl z-[1500] space-y-2"
-              >
-                <div className="text-xs font-semibold text-slate-200">
-                  Optional Gemini API Key (sessionStorage)
-                </div>
-                <input
-                  type="password"
-                  value={apiKeyInput}
-                  onChange={(e) => setApiKeyInput(e.target.value)}
-                  placeholder="Paste AIza... key (or leave blank)"
-                  aria-label="Gemini API Key"
-                  className="w-full px-2.5 py-1.5 text-xs rounded bg-slate-950 border border-slate-700 text-slate-100 focus:outline-none focus:ring-2 focus:ring-cyan-400"
-                />
-                {apiKeyStatus && <div className="text-[11px] text-cyan-400">{apiKeyStatus}</div>}
-                <div className="flex justify-end gap-2">
-                  <button
-                    type="button"
-                    onClick={() => setApiKeyOpen(false)}
-                    className="px-2 py-1 text-xs text-slate-400 hover:text-slate-200"
-                  >
-                    Cancel
-                  </button>
-                  <button
-                    type="submit"
-                    className="px-2.5 py-1 text-xs font-semibold rounded bg-cyan-500 text-slate-950 hover:bg-cyan-400"
-                  >
-                    Save
-                  </button>
-                </div>
-              </form>
-            )}
-          </div>
-        </div>
-      </header>
-
-      {/* Main Tactical Viewport */}
-      <main className="relative flex-1 overflow-hidden">
+      {/* Full-bleed Map Canvas (70%+ open map) */}
+      <main className="absolute inset-0">
         <TacticalMap
           hazards={hazards}
           suppliers={suppliers}
           shelters={shelters}
           vehicles={vehicles}
-          highContrast={highContrast}
         />
+      </main>
 
-        {/* Left HUD: Agent Swarm Matrix + Chaos Injector */}
-        <div className="absolute top-3 left-3 bottom-52 max-h-[calc(100vh-14.5rem)] z-[500] pointer-events-auto flex">
+      {/* Floating macOS Top Menu Bar */}
+      <header className="absolute top-3 left-3 right-3 z-[1000] flex justify-center pointer-events-none">
+        <div
+          className={`pointer-events-auto relative flex items-center justify-between gap-2.5 px-4 py-2 w-full max-w-6xl transition-all duration-200 ${
+            highContrast ? 'macos-glass text-slate-900' : 'macos-glass-dark text-slate-100'
+          }`}
+        >
+          <div className="flex items-center gap-2.5 shrink-0">
+            <div className="w-8 h-8 rounded-xl bg-cyan-500/20 border border-cyan-400/40 flex items-center justify-center">
+              <ShieldCheck className="w-5 h-5 text-cyan-500" />
+            </div>
+            <div className="hidden sm:block">
+              <h1 className="font-display text-xs font-bold tracking-wider uppercase">
+                AEGIS-SWARM
+              </h1>
+              <span className="text-[10px] font-mono text-emerald-500">
+                Saved +{metrics.responseTimeSavedMinutes.toFixed(1)}m
+              </span>
+            </div>
+          </div>
+
+          {/* ⌘K-style Natural-Language Command Bar */}
+          <form onSubmit={handleCommandSubmit} className="flex-1 max-w-md flex items-center gap-1.5">
+            <div className="relative flex-1">
+              <input
+                type="text"
+                value={commandText}
+                onChange={(e) => setCommandText(e.target.value)}
+                placeholder='⌘K Command swarm (e.g. "Prioritize insulin")'
+                aria-label="Natural-language swarm command"
+                className={`w-full px-3.5 py-1.5 text-xs rounded-full border focus:outline-none focus:ring-2 focus:ring-cyan-400 ${
+                  highContrast
+                    ? 'bg-white/80 border-slate-300 text-slate-900 placeholder-slate-500'
+                    : 'bg-slate-950/60 border-white/15 text-slate-100 placeholder-slate-400'
+                }`}
+              />
+              {commandError && (
+                <span role="alert" className="absolute left-3 -bottom-4 text-[10px] text-rose-500">
+                  {commandError}
+                </span>
+              )}
+            </div>
+            <button
+              type="submit"
+              aria-label="Execute swarm command"
+              className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-semibold bg-cyan-500 hover:bg-cyan-400 text-slate-950 transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-cyan-300"
+            >
+              <Send className="w-3.5 h-3.5" />
+            </button>
+          </form>
+
+          {/* Tactical Controls */}
+          <div className="flex items-center gap-1.5 shrink-0">
+            <button
+              type="button"
+              onClick={() => setFieldMeshOpen(true)}
+              aria-label="Toggle Field Mesh Mode"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium bg-cyan-500/15 hover:bg-cyan-500/25 text-cyan-500 transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-cyan-400"
+            >
+              <Radio className="w-3.5 h-3.5" />
+              <span className="hidden md:inline">Field Mesh</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={handleExportSitRep}
+              aria-label="Export Executive SitRep"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-500 transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-emerald-400"
+            >
+              <Download className="w-3.5 h-3.5" />
+              <span className="hidden md:inline">SitRep</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setHighContrast((prev) => !prev)}
+              aria-label="Toggle High-Contrast Daylight Mode"
+              className="p-1.5 rounded-full hover:bg-slate-500/20 transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-cyan-400"
+            >
+              {highContrast ? <Moon className="w-4 h-4" /> : <Sun className="w-4 h-4" />}
+            </button>
+
+            <div className="relative">
+              <button
+                type="button"
+                onClick={() => setApiKeyOpen((prev) => !prev)}
+                aria-label="Configure optional Gemini API key"
+                className={`p-1.5 rounded-full transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-cyan-400 ${
+                  hasApiKey ? 'text-emerald-500 bg-emerald-500/15' : 'hover:bg-slate-500/20'
+                }`}
+              >
+                <KeyRound className="w-4 h-4" />
+              </button>
+
+              {apiKeyOpen && (
+                <form
+                  onSubmit={handleSaveApiKey}
+                  className="absolute right-0 mt-2 w-72 p-3.5 rounded-2xl bg-slate-900/95 text-slate-100 border border-white/15 shadow-2xl z-[1500] space-y-2 backdrop-blur-xl"
+                >
+                  <div className="text-xs font-semibold">
+                    Optional Gemini API Key (sessionStorage)
+                  </div>
+                  <input
+                    type="password"
+                    value={apiKeyInput}
+                    onChange={(e) => setApiKeyInput(e.target.value)}
+                    placeholder="Paste AIza... key (or leave blank)"
+                    aria-label="Gemini API Key"
+                    className="w-full px-3 py-1.5 text-xs rounded-full bg-slate-950 border border-slate-700 text-slate-100 focus:outline-none focus:ring-2 focus:ring-cyan-400"
+                  />
+                  {apiKeyStatus && <div className="text-[11px] text-cyan-400">{apiKeyStatus}</div>}
+                  <div className="flex justify-end gap-2">
+                    <button
+                      type="button"
+                      onClick={() => setApiKeyOpen(false)}
+                      className="px-2.5 py-1 text-xs text-slate-400 hover:text-slate-200"
+                    >
+                      Cancel
+                    </button>
+                    <button
+                      type="submit"
+                      className="px-3 py-1 text-xs font-semibold rounded-full bg-cyan-500 text-slate-950 hover:bg-cyan-400"
+                    >
+                      Save
+                    </button>
+                  </div>
+                </form>
+              )}
+            </div>
+          </div>
+        </div>
+      </header>
+
+      {/* Left HUD: Collapsible Agent Swarm Matrix */}
+      <div className="absolute top-20 left-3 bottom-24 max-h-[calc(100vh-11rem)] z-[500] pointer-events-none flex">
+        <div className="pointer-events-auto">
           <SwarmMatrix
             agentStates={agentStates}
             metrics={metrics}
-            onInjectChaos={handleInjectChaos}
             highContrast={highContrast}
           />
         </div>
+      </div>
 
-        {/* Right HUD: Tabbed Fleet / Suppliers / Hazards */}
-        <div className="absolute top-3 right-3 bottom-52 max-h-[calc(100vh-14.5rem)] z-[500] pointer-events-auto flex">
+      {/* Right HUD: Collapsible Tabbed Fleet / Depots / Hazards */}
+      <div className="absolute top-20 right-3 bottom-24 max-h-[calc(100vh-11rem)] z-[500] pointer-events-none flex">
+        <div className="pointer-events-auto">
           <RightDrawer
             vehicles={vehicles}
             suppliers={suppliers}
@@ -487,12 +498,18 @@ export function App(): React.ReactElement {
             highContrast={highContrast}
           />
         </div>
+      </div>
 
-        {/* Bottom HUD: Collapsible Swarm Brain A2A Console */}
-        <div className="absolute left-3 right-3 bottom-3 z-[500] pointer-events-auto">
-          <SwarmBrainConsole messages={messages} highContrast={highContrast} />
+      {/* Bottom Center: Floating macOS Dock (Chaos Injector + Swarm Brain Ticker) */}
+      <div className="absolute left-0 right-0 bottom-3 z-[600] flex justify-center pointer-events-none">
+        <div className="pointer-events-auto">
+          <SwarmBrainConsole
+            messages={messages}
+            onInjectChaos={handleInjectChaos}
+            highContrast={highContrast}
+          />
         </div>
-      </main>
+      </div>
 
       <FieldMeshModal
         open={fieldMeshOpen}

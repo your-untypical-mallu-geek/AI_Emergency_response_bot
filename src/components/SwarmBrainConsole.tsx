@@ -1,78 +1,146 @@
 import React, { useState } from 'react';
-import { ChevronDown, ChevronUp, Terminal } from 'lucide-react';
-import type { A2AMessage } from '../types/swarm';
+import {
+  Activity,
+  ChevronDown,
+  ChevronUp,
+  PackageX,
+  ShieldAlert,
+  Terminal,
+  Waves,
+} from 'lucide-react';
+import type { A2AMessage, ChaosEventType } from '../types/swarm';
 
 interface SwarmBrainConsoleProps {
   messages: A2AMessage[];
+  onInjectChaos: (type: ChaosEventType) => void;
   highContrast: boolean;
 }
 
 export const SwarmBrainConsole: React.FC<SwarmBrainConsoleProps> = ({
   messages,
+  onInjectChaos,
   highContrast,
 }) => {
-  const [collapsed, setCollapsed] = useState(false);
+  const [expanded, setExpanded] = useState(false);
 
-  const panelClass = highContrast
-    ? 'bg-white/95 text-slate-950 border-slate-400'
-    : 'bg-slate-900/90 text-slate-100 border-slate-700/70 backdrop-blur-md';
+  const glassClass = highContrast ? 'macos-glass text-slate-900' : 'macos-glass-dark text-slate-100';
+  const latest = messages[0];
 
   return (
-    <section
-      aria-label="Swarm Brain A2A Console"
-      className={`rounded-xl border shadow-2xl overflow-hidden transition-all ${panelClass}`}
-    >
-      <div className="flex items-center justify-between px-3 py-2 border-b border-slate-700/60">
-        <div className="flex items-center gap-2">
-          <Terminal className="w-4 h-4 text-cyan-400" />
-          <h2 className="font-display text-xs font-bold uppercase tracking-wider text-cyan-400">
-            Swarm Brain A2A Console
-          </h2>
-          <span className="text-[11px] font-mono opacity-70">({messages.length} events)</span>
+    <div className="flex flex-col items-center gap-2">
+      {/* Expandable Swarm Brain Popover Drawer */}
+      {expanded && (
+        <section
+          aria-label="Swarm Brain A2A Console"
+          className={`w-[min(92vw,720px)] p-3.5 transition-all duration-200 ${glassClass}`}
+        >
+          <div className="flex items-center justify-between pb-2 mb-2 border-b border-slate-500/20">
+            <div className="flex items-center gap-2">
+              <Terminal className="w-4 h-4 text-cyan-500" />
+              <h2 className="font-display text-xs font-bold uppercase tracking-wider">
+                Swarm Brain A2A Log ({messages.length})
+              </h2>
+            </div>
+            <button
+              type="button"
+              onClick={() => setExpanded(false)}
+              aria-label="Collapse Swarm Brain Console"
+              className="p-1 rounded-full hover:bg-slate-500/20 focus:outline-none focus:ring-2 focus:ring-cyan-400"
+            >
+              <ChevronDown className="w-4 h-4" />
+            </button>
+          </div>
+          <div
+            aria-live="polite"
+            className="h-40 overflow-y-auto space-y-1.5 font-mono text-xs pr-1"
+          >
+            {messages.slice(0, 30).map((msg) => {
+              const priorityClass =
+                msg.priority === 'critical'
+                  ? 'text-rose-500'
+                  : msg.priority === 'high'
+                    ? 'text-amber-500'
+                    : 'text-cyan-500';
+              return (
+                <div key={msg.id} className="flex items-start gap-2 leading-relaxed">
+                  <span className={`font-bold shrink-0 ${priorityClass}`}>
+                    {msg.from}→{msg.to}
+                  </span>
+                  <span className="break-words opacity-90">{msg.content}</span>
+                </div>
+              );
+            })}
+          </div>
+        </section>
+      )}
+
+      {/* Compact macOS Dock Bar */}
+      <div
+        role="toolbar"
+        aria-label="Chaos Injector and Swarm Brain Dock"
+        className={`relative flex items-center gap-2 px-3 py-2 max-w-[95vw] transition-all duration-200 ${glassClass}`}
+      >
+        <div className="macos-noise pointer-events-none absolute inset-0 opacity-[0.03] rounded-[20px]" />
+
+        {/* Chaos Injector Quick Buttons */}
+        <div className="relative flex items-center gap-1.5 pr-2 border-r border-slate-500/25">
+          <button
+            type="button"
+            onClick={() => onInjectChaos('flash_flood')}
+            aria-label="Trigger Flash Flood"
+            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full text-[11px] font-medium bg-rose-500/15 hover:bg-rose-500/25 text-rose-500 transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-rose-400"
+          >
+            <Waves className="w-3.5 h-3.5" />
+            <span className="hidden sm:inline">Flood</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => onInjectChaos('bridge_collapse')}
+            aria-label="Collapse Bridge"
+            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full text-[11px] font-medium bg-amber-500/15 hover:bg-amber-500/25 text-amber-500 transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-amber-400"
+          >
+            <ShieldAlert className="w-3.5 h-3.5" />
+            <span className="hidden sm:inline">Bridge</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => onInjectChaos('supplier_stockout')}
+            aria-label="Supplier Stockout"
+            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full text-[11px] font-medium bg-orange-500/15 hover:bg-orange-500/25 text-orange-500 transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-orange-400"
+          >
+            <PackageX className="w-3.5 h-3.5" />
+            <span className="hidden sm:inline">Stockout</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => onInjectChaos('medical_surge')}
+            aria-label="Medical Surge"
+            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full text-[11px] font-medium bg-cyan-500/15 hover:bg-cyan-500/25 text-cyan-500 transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-cyan-400"
+          >
+            <Activity className="w-3.5 h-3.5" />
+            <span className="hidden sm:inline">Surge</span>
+          </button>
         </div>
+
+        {/* Live 1-Line Swarm Brain Ticker */}
         <button
           type="button"
-          onClick={() => setCollapsed((prev) => !prev)}
-          aria-label={collapsed ? 'Expand Swarm Brain Console' : 'Collapse Swarm Brain Console'}
-          aria-expanded={!collapsed}
-          className="p-1 rounded hover:bg-slate-800/60 focus:outline-none focus:ring-2 focus:ring-cyan-400"
+          onClick={() => setExpanded((prev) => !prev)}
+          aria-expanded={expanded}
+          aria-label="Toggle Swarm Brain A2A Console"
+          className="relative flex items-center gap-2 px-2 py-1 rounded-full hover:bg-slate-500/15 transition-all duration-200 max-w-[280px] sm:max-w-[360px] focus:outline-none focus:ring-2 focus:ring-cyan-400"
         >
-          {collapsed ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
+          <Terminal className="w-3.5 h-3.5 text-cyan-500 shrink-0" />
+          <span aria-live="polite" className="font-mono text-[11px] truncate">
+            {latest ? `${latest.from}: ${latest.content}` : 'Swarm Brain ready'}
+          </span>
+          {expanded ? (
+            <ChevronDown className="w-3.5 h-3.5 shrink-0 opacity-70" />
+          ) : (
+            <ChevronUp className="w-3.5 h-3.5 shrink-0 opacity-70" />
+          )}
         </button>
       </div>
-
-      {!collapsed && (
-        <div
-          aria-live="polite"
-          className="h-36 overflow-y-auto p-2.5 space-y-1.5 font-mono text-xs"
-        >
-          {messages.slice(0, 30).map((msg) => {
-            const time = new Date(msg.timestamp).toLocaleTimeString([], {
-              hour12: false,
-              hour: '2-digit',
-              minute: '2-digit',
-              second: '2-digit',
-            });
-            const priorityClass =
-              msg.priority === 'critical'
-                ? 'text-rose-400'
-                : msg.priority === 'high'
-                  ? 'text-amber-400'
-                  : 'text-cyan-400';
-
-            return (
-              <div key={msg.id} className="flex items-start gap-2 leading-relaxed">
-                <span className="opacity-50 shrink-0">[{time}]</span>
-                <span className={`font-bold shrink-0 ${priorityClass}`}>
-                  {msg.from}→{msg.to}
-                </span>
-                <span className="opacity-65 shrink-0">[{msg.topic}]</span>
-                <span className="break-words">{msg.content}</span>
-              </div>
-            );
-          })}
-        </div>
-      )}
-    </section>
+    </div>
   );
 };
